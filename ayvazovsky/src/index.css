@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background:#050f1a; color:#f4ede1; font-family:'Hanken Grotesk',sans-serif; overflow-x:hidden; }
+  ::selection { background:#c8a45c; color:#050f1a; }
+  
+  /* thin luxe scrollbar */
+  ::-webkit-scrollbar { width:10px; }
+  ::-webkit-scrollbar-track { background:#050f1a; }
+  ::-webkit-scrollbar-thumb { background:#103a52; border-radius:10px; }
+  ::-webkit-scrollbar-thumb:hover { background:#1c5a6e; }
+}
+
+@layer utilities {
+  .tracking-luxe { letter-spacing:0.42em; }
+  .tracking-wide2 { letter-spacing:0.22em; }
+}
+
+/* film grain */
+.grain::after {
+  content:""; position:fixed; inset:-50%; pointer-events:none; z-index:60;
+  opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainshift 7s steps(6) infinite;
+}
+@keyframes grainshift {
+  0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)}
+  40%{transform:translate(3%,-2%)} 60%{transform:translate(-2%,4%)}
+  80%{transform:translate(4%,-3%)} 100%{transform:translate(0,0)}
+}
+
+/* animated liquid sheen used on gold rules + buttons */
+@keyframes sheen { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+.gold-sheen {
+  background:linear-gradient(100deg,#c8a45c 0%,#e6cd92 18%,#fff4d6 30%,#e6cd92 42%,#c8a45c 60%);
+  background-size:200% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:sheen 6s linear infinite;
+}
+
+/* slow caustic shimmer for section backdrops */
+@keyframes drift { 0%{transform:translate3d(0,0,0) scale(1.1)} 50%{transform:translate3d(-2%,1.5%,0) scale(1.18)} 100%{transform:translate3d(0,0,0) scale(1.1)} }
+.drift { animation:drift 22s ease-in-out infinite; }
+
+/* wave divider crawl */
+@keyframes wavecrawl { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.wavecrawl { animation:wavecrawl 18s linear infinite; }
+@keyframes wavecrawl2 { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.wavecrawl2 { animation:wavecrawl2 26s linear infinite; }
+
+@keyframes navdrop { from{transform:translateY(-90px)} to{transform:translateY(0)} }
+@keyframes scrollcue { 0%{transform:translateY(-100%)} 100%{transform:translateY(300%)} }
+@keyframes wordrise { from{transform:translateY(110%)} to{transform:translateY(0)} }
+
+/* ripple ring on menu cards */
+.ripple-ring { position:absolute; border-radius:9999px; pointer-events:none;
+  border:1px solid rgba(131,200,184,.55); transform:translate(-50%,-50%) scale(0);
+  animation:rippleout .9s ease-out forwards; }
+@keyframes rippleout { to{ transform:translate(-50%,-50%) scale(1); opacity:0; } }
+
+.reveal-init { opacity:0; transform:translateY(34px); }
+
+.lift { transition:transform .6s cubic-bezier(.16,1,.3,1), box-shadow .6s; }
